@@ -1,0 +1,640 @@
+/* ==========================================================================
+   1. TOKENS DE DESIGN & RESET CORE
+   ========================================================================== */
+:root {
+  /* Variáveis injetadas via JavaScript (Valores default de segurança) */
+  --color-primary: #C5A880;
+  --color-dark: #12161A;
+  --color-light: #F8F9FA;
+  --font-main: 'Inter', sans-serif;
+
+  /* Cores utilitárias estáticas */
+  --color-white: #FFFFFF;
+  --color-text-muted: #6C757D;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-whats: #25D366;
+  
+  /* Sistema de Espaçamento Fluido (clamp) */
+  --space-padding: clamp(3rem, 8vw, 6rem);
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-main);
+  background-color: var(--color-light);
+  color: var(--color-dark);
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   2. COMPONENTES REUTILIZÁVEIS (BOTÕES & UTILS)
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.container--narrow {
+  max-width: 800px;
+}
+
+.text-center { text-align: center; }
+.text-white { color: var(--color-white); }
+.text-muted { color: var(--color-text-muted); }
+.bg-dark { background-color: var(--color-dark); }
+.bg-light { background-color: rgba(18,22,26,0.95); }
+.section-padding { padding: var(--space-padding) 0; }
+
+.section-subtitle {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: clamp(1.5rem, 5vw, 3rem);
+  
+}
+
+/* Garantia de Touch Target Mínimo de 44px */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.3s var(--transition-smooth);
+  cursor: pointer;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+  border: 1px solid var(--color-primary);
+}
+
+.btn--primary:hover {
+  background-color: transparent;
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border: 1px solid var(--color-primary);
+  
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+  border-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   3. NAVBAR NATIVA (NAV / HEADER)
+   ========================================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  transition: background-color 0.3s var(--transition-smooth), padding 0.3s;
+  padding: 1.5rem 0;
+}
+
+.header.is-scrolled {
+  background-color: rgba(18, 22, 26, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-white);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+}
+
+.brand span { color: var(--color-primary); }
+
+.nav {
+  display: none; /* Oculto no mobile para foco mobile-first */
+}
+
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+    gap: 2rem;
+  }
+  .nav a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s;
+  }
+  .nav a:hover { color: var(--color-white); }
+}
+
+/* ==========================================================================
+   4. ESTRUTURA DO HERO FULL-SCREEN
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-dark);
+}
+
+.hero__bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+}
+
+.hero__bg img {
+  width: 100%; height: 100%; object-fit: cover; opacity: 0.25;
+}
+
+.hero__overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(18,22,26,0.6) 0%, rgba(18,22,26,0.95) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 span {
+  color: transparent;
+  background: linear-gradient(135deg, #FFF 0%, var(--color-primary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+}
+
+.hero__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (min-width: 480px) {
+  .hero__ctas { flex-direction: row; }
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--color-white);
+  opacity: 0.4;
+  animation: bounce 2s infinite;
+}
+
+/* ==========================================================================
+   5. SEÇÕES DE CONTEÚDO (GRID & CARROSSEL)
+   ========================================================================== */
+/* Seção Sobre */
+.about__grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .about__grid { grid-template-columns: 1fr 1fr; }
+}
+
+.about__image-wrapper img {
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 1.5rem;
+}
+
+.stat strong {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--color-dark);
+}
+
+.stat span {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Grid de Áreas de Atuação */
+.services-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .services-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--color-border);
+  padding: 2.5rem 2rem;
+  border-radius: 4px;
+  transition: transform 0.3s var(--transition-smooth), border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+}
+
+.card__icon {
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;
+}
+
+.card h3 {
+  color: var(--color-white);
+  margin-bottom: 1rem;
+}
+
+.card p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+/* Carrossel Otimizado (Scroll Snap Nativo) */
+.carousel-snap {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1.5rem;
+}
+
+/* Planos Comerciais */
+.plans-grid {
+  display: grid;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .plans-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.plan {
+  position: relative;
+  background-color: var(--color-white);
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.plan--featured {
+  border: 2px solid var(--color-primary);
+}
+
+.plan__badge {
+  position: absolute;
+  top: -12px; left: 50%; transform: translateX(-50%);
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+  font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+  padding: 0.25rem 1rem; border-radius: 50px;
+}
+
+.plan__price {
+  font-size: 2.5rem; font-weight: 700; margin: 1.5rem 0;
+}
+
+.plan__price span { font-size: 1rem; color: var(--color-text-muted); }
+
+.plan ul { list-style: none; margin-bottom: 2rem; }
+.plan ul li {
+  display: flex;
+  align-items: flex-start; /* Alinha o ícone no topo caso o texto tenha mais de uma linha */
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.95rem;
+  color: #4A5568;
+  line-height: 1.4;
+}
+
+.plan ul li .icon-check {
+  color: var(--color-primary); /* Herda o dourado ou coral definido na sua marca */
+  flex-shrink: 0;              /* Impede o ícone de amassar em telas menores */
+  margin-top: 2px;             /* Ajuste fino de linha para centralizar com a primeira palavra */
+}
+
+/* FAQ Accordion Nativo */
+.faq-accordion details {
+  background-color: var(--color-white);
+  margin-bottom: 1rem; border-radius: 4px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.faq-accordion summary {
+  padding: 1.25rem; font-weight: 600; cursor: pointer;
+  outline: none; list-style: none; min-height: 44px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.faq-accordion summary::-webkit-details-marker { display: none; }
+.faq-accordion p { padding: 0 1.25rem 1.25rem; color: var(--color-text-muted); }
+
+/* Footer */
+.footer {
+  background-color: var(--color-dark);
+  padding: 3rem 0; border-top: 1px solid var(--color-border);
+}
+
+.footer__inner {
+  display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+}
+
+.footer__social { display: flex; gap: 1rem; }
+.footer__social a {
+  color: rgba(255, 255, 255, 0.4); min-height: 44px; min-width: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-border); border-radius: 50%;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.footer__social a:hover { color: var(--color-primary); border-color: var(--color-primary); }
+.footer__copy { font-size: 0.8rem; color: rgba(255, 255, 255, 0.3); }
+
+/* ==========================================================================
+   6. ELEMENTOS FIXOS FLUTUANTES & INTERFACE DO CHAT
+   ========================================================================== */
+.floating-actions {
+  position: fixed; bottom: 2rem; right: 2rem;
+  display: flex; flex-direction: column; gap: 1rem; z-index: 90;
+}
+
+.btn-float {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: none; cursor: pointer; color: var(--color-white);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.3s var(--transition-smooth);
+}
+
+.btn-float:hover { transform: scale(1.1); }
+.btn-float--chat { background-color: var(--color-primary); color: var(--color-dark); }
+.btn-float--whats { background-color: var(--color-whats); }
+
+/* Painel Fixo do Chatbot */
+.chat-panel {
+  position: fixed; bottom: 6.5rem; right: 2rem;
+  width: calc(100vw - 4rem); max-width: 380px; height: 450px;
+  background-color: var(--color-white); border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2); z-index: 95;
+  display: flex; flex-direction: column; overflow: hidden;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.25s var(--transition-smooth), transform 0.25s;
+  pointer-events: none;
+}
+
+.chat-panel.is-active {
+  opacity: 1; transform: translateY(0); pointer-events: all;
+}
+
+.chat-panel__header {
+  background-color: var(--color-dark); color: var(--color-white);
+  padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center;
+}
+
+.chat-panel__header button {
+  background: transparent; border: none; color: var(--color-white);
+  font-size: 1.5rem; cursor: pointer; min-height: 44px; min-width: 44px;
+}
+
+.chat-panel__messages {
+  flex: 1; padding: 1.25rem; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 1rem; background-color: #F7FAFC;
+}
+
+.msg { padding: 0.75rem 1rem; border-radius: 8px; max-width: 85%; font-size: 0.9rem; }
+.msg--bot { background-color: var(--color-white); border: 1px solid rgba(0,0,0,0.05); align-self: flex-start; }
+.msg--user { background-color: var(--color-dark); color: var(--color-white); align-self: flex-end; }
+.msg--typing { opacity: 0.6; font-style: italic; }
+
+.chat-panel__input-area {
+  display: flex; border-top: 1px solid rgba(0,0,0,0.05); padding: 0.75rem; background: var(--color-white);
+}
+
+.chat-panel__input-area input {
+  flex: 1; border: 1px solid rgba(0,0,0,0.1); padding: 0.75rem 1rem;
+  border-radius: 4px; outline: none; font-family: inherit; font-size: 0.9rem;
+}
+
+.chat-panel__input-area button {
+  background-color: var(--color-dark); color: var(--color-white);
+  border: none; padding: 0 1.25rem; margin-left: 0.5rem; border-radius: 4px;
+  cursor: pointer; font-weight: 600; min-height: 44px;
+}
+
+/* ==========================================================================
+   7. SISTEMA DE ANIMAÇÃO ON-SCROLL REVEAL & ACCESSIBILITY ACCORD
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+  40% { transform: translate(-50%, -10px); }
+  60% { transform: translate(-50%, -5px); }
+}
+
+/* Respeito Nativo à Opção de Redução de Movimento do Usuário */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   8. ESTILIZAÇÃO DO CARROSSEL DE CASOS DE SUCESSO
+   ========================================================================== */
+.result-card {
+  flex: 0 0 calc(100% - 2rem); /* Ocupa quase a largura toda no mobile */
+  scroll-snap-align: center;
+  background-color: var(--color-white);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-left: 4px solid var(--color-primary); /* Detalhe dourado na borda */
+  padding: 2rem;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+}
+
+.result-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--color-dark);
+}
+
+.result-card__body p {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.text-success {
+  color: #2D3748;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(0,0,0,0.08);
+}
+
+/* Ajuste de Grid para Telas Maiores (Desktop) */
+@media (min-width: 768px) {
+  .result-card {
+    flex: 0 0 calc(33.333% - 1rem); /* Divide em 3 colunas perfeitas no monitor */
+  }
+}
+
+/* ==========================================================================
+   SEÇÃO DE DEPOIMENTOS (PROVA SOCIAL)
+   ========================================================================== */
+.testimonials-grid {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Ativa duas colunas perfeitas no desktop para os dois depoimentos jurídicos */
+@media (min-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Estilização completa do card (Transformando o texto cru do print) */
+.testimonial {
+  background-color: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 2.5rem 2rem;
+  border-radius: 8px; /* Cantos suavizados como na referência */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02); /* Sombra sutil de profundidade */
+  transition: transform 0.3s var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Efeito de micro-interação ao passar o mouse */
+.testimonial:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+}
+
+/* Estilização do texto da fala do cliente */
+.testimonial p {
+  font-size: 1rem;
+  font-style: italic;
+  color: #232121;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* Destaque do nome do autor (Substituindo o preto bruto pelo dourado da marca) */
+.testimonial strong {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary); /* Puxa o tom dourado corporativo */
+}

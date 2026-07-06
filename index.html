@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carregando Escritório Jurídico...</title>
+  <meta name="description" content="">
+  
+  <!-- Preconnect de Fontes de Alta Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/css/style.css">
+  
+  <!-- Marcação de Autoridade JSON-LD (SEO LocalBusiness) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LegalService",
+      "name": "Dr. Simei Marley Advocacia Estratégica",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Salvador",
+        "addressRegion": "BA",
+        "addressCountry": "BR"
+      },
+      "url": "https://mits-trainer.vercel.app"
+    }
+  </script>
+</head>
+<body>
+
+  <header class="header" id="main-header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" id="brand-logo">ADVOGADO<span>.</span></a>
+      <nav class="nav" aria-label="Navegação Principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#planos">Assessoria</a>
+        <a href="#depoimentos">Resultados</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#" class="btn btn--primary cta-whatsapp">Agendar Consulta</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__bg"><img id="hero-bg-img" src="" alt="Fundo Escritório Jurídico"></div>
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <h1 id="hero-title" class="reveal">Carregando...</h1>
+        <p id="hero-subline" class="reveal">Carregando sublinhado corporativo...</p>
+        <div class="hero__ctas reveal">
+          <a href="#" class="btn btn--primary cta-whatsapp">Agendar Avaliação</a>
+          <a href="#servicos" class="btn btn--ghost">Áreas de Atuação</a>
+        </div>
+      </div>
+      <div class="hero__scroll">SCROLL ↓</div>
+    </section>
+
+    <section class="about container section-padding" id="sobre">
+      <div class="about__grid">
+        <div class="about__image-wrapper reveal">
+          <img id="about-img" src="" alt="Foto Oficial do Advogado" loading="lazy" width="500" height="600">
+        </div>
+        <div class="about__content reveal">
+          <span class="section-subtitle">BIOGRAFIA</span>
+          <h2>Excelência Técnica na Condução do seu Caso</h2>
+          <p id="about-bio" class="text-muted">Carregando perfil profissional detalhado...</p>
+          <div class="stats-container" id="stats-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section-padding bg-dark" id="servicos">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="section-subtitle">ÁREAS DE ATUAÇÃO</span>
+          <h2 class="text-white">Soluções Jurídicas Sob Medida</h2>
+        </div>
+        <div class="services-grid" id="services-container"></div>
+      </div>
+    </section>
+
+    <section class="results section-padding" id="resultados">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="section-subtitle">MÉTRICAS</span>
+          <h2>Resultados Sólidos Baseados na Lei</h2>
+        </div>
+        <div class="carousel-snap" id="results-container">
+          <!-- O scroll-snap nativo CSS renderiza de forma otimizada os cards aqui -->
+        </div>
+      </div>
+    </section>
+
+    <section class="plans section-padding bg-light" id="planos">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="section-subtitle">MODELOS DE CONTRATAÇÃO</span>
+          <h2 class="text-white">Estruturas de Assessoria Contínua</h2>
+        </div>
+        <div class="plans-grid" id="plans-container"></div>
+      </div>
+    </section>
+
+    <section class="testimonials section-padding" id="depoimentos">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="section-subtitle">PROVA SOCIAL</span>
+          <h2>O que dizem nossos clientes</h2>
+        </div>
+        <div class="testimonials-grid" id="testimonials-container"></div>
+      </div>
+    </section>
+
+    <section class="faq section-padding bg-light" id="faq">
+      <div class="container container--narrow">
+        <div class="text-center reveal">
+          <span class="section-subtitle">DÚVIDAS</span>
+          <h2 class="text-white">Perguntas Frequentes</h2>
+        </div>
+        <div class="faq-accordion" id="faq-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand">MARLEY LAW<span>.</span></span>
+      </div>
+      <div class="footer__social" id="socials-container"></div>
+      <p class="footer__copy">&copy; <span id="footer-year"></span> Marley IT Solutions. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Elementos Flutuantes Fixos com Controle de Acessibilidade -->
+  <div class="floating-actions">
+    <button class="btn-float btn-float--chat" id="chat-toggle" aria-label="Abrir assistente virtual inteligente" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <a href="#" class="btn-float btn-float--whats cta-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Falar diretamente no WhatsApp corporativo">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.454 5.709 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <div class="chat-panel" id="chat-panel" style="display: none;">
+    <div class="chat-panel__header">
+      <span id="chat-panel-title">Assistente Jurídico</span>
+      <button id="chat-close" aria-label="Fechar painel do chat">&times;</button>
+    </div>
+    <div class="chat-panel__messages" id="chat-messages" role="log" aria-live="polite"></div>
+    <form class="chat-panel__input-area" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Digite sua dúvida aqui..." autocomplete="off" aria-label="Mensagem para o assistente virtual">
+      <button type="submit" aria-label="Enviar mensagem">Enviar</button>
+    </form>
+  </div>
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/chatbot.js"></script>
+</body>
+</html>
